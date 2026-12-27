@@ -1,9 +1,9 @@
 {
   "name": "humanizer-pro",
   "displayName": "Humanizer PRO",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Rewrite text you own or may edit with your Humanizer PRO account, compare drafts with paired AI-likeness scans, check changed figures and required phrases, and plan rewrites against your live word balance.",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Khadin Akbar",
     "email": "hello@khadinakbar.com",

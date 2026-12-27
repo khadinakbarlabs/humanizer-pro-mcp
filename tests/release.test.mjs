@@ -24,6 +24,25 @@ test("the MCP connection uses hosted OAuth without a bundled credential", async 
   });
 });
 
+test("the portable manifest mirrors the Codex manifest", async () => {
+  const portable = JSON.parse(await readFile(path.join(ROOT, "plugin.json"), "utf8"));
+  const codex = JSON.parse(await readFile(path.join(ROOT, ".codex-plugin/plugin.json"), "utf8"));
+  for (const field of ["name", "version", "description", "author", "homepage", "repository", "license"]) {
+    assert.deepEqual(portable[field], codex[field], field);
+  }
+  assert.deepEqual(portable.extensions["com.openai"].interface, codex.interface);
+});
+
+test("the portable MCP configuration uses hosted OAuth without a bundled credential", async () => {
+  const config = JSON.parse(await readFile(path.join(ROOT, "mcp.json"), "utf8"));
+  assert.deepEqual(config.mcpServers, {
+    "humanizer-pro": {
+      type: "streamable-http",
+      url: "https://texthumanizer.pro/mcp"
+    }
+  });
+});
+
 test("the skill protects billable rewrite calls", async () => {
   const skill = await readFile(path.join(ROOT, "skills/humanize-text/SKILL.md"), "utf8");
   assert.match(skill, /more than 500 words/u);
