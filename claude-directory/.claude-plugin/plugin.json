@@ -1,0 +1,31 @@
+{
+  "name": "humanizer-pro",
+  "displayName": "Humanizer PRO",
+  "version": "1.2.2",
+  "description": "Rewrite text you own or may edit with your Humanizer PRO account, compare drafts with paired AI-likeness scans, check changed figures and required phrases, and plan rewrites against your live word balance.",
+  "author": {
+    "name": "Khadin Akbar",
+    "email": "hello@khadinakbar.com",
+    "url": "https://texthumanizer.pro"
+  },
+  "homepage": "https://texthumanizer.pro/mcp-docs",
+  "documentationUrl": "https://texthumanizer.pro/mcp-docs",
+  "supportUrl": "https://texthumanizer.pro/mcp-docs",
+  "privacyPolicyUrl": "https://texthumanizer.pro/privacy",
+  "termsOfServiceUrl": "https://texthumanizer.pro/terms",
+  "repository": "https://github.com/khadinakbarlabs/humanizer-pro-mcp",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "text-rewriting",
+    "humanizer"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "humanizer-pro": {
+      "type": "http",
+      "url": "https://texthumanizer.pro/mcp"
+    }
+  }
+}
