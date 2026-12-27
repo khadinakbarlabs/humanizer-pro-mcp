@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const VERSION = "1.1.1";
 const MCP_URL = "https://texthumanizer.pro/mcp";
+const PORTABLE_SCHEMA_BASE = "https://agent-plugins.org/schemas/1.0.0";
+const PINNED_ACTION = /^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/u;
 const TEXT_EXTENSIONS = new Set(["", ".json", ".md", ".mjs", ".yaml", ".yml", ".txt"]);
 const EXCLUDED_DIRECTORIES = new Set([".git", "node_modules", "dist"]);
 const SECRET_PATTERNS = [
@@ -52,6 +54,8 @@ export async function validateRelease() {
     ".mcp.json",
     "assets/icon.png",
     "assets/logo.png",
+    "claude-directory/.claude-plugin/icon.png",
+    "claude-directory/.claude-plugin/plugin.json",
     "GEMINI.md",
     "gemini-extension.json",
     "LICENSE",
@@ -59,7 +63,9 @@ export async function validateRelease() {
     "README.md",
     "SECURITY.md",
     "SUBMISSION_PACKET.md",
+    "mcp.json",
     "package.json",
+    "plugin.json",
     "server.json",
     "skills/humanize-text/SKILL.md",
     "skills/humanize-text/agents/openai.yaml",
@@ -74,12 +80,15 @@ export async function validateRelease() {
 
   const jsonFiles = [
     "package.json",
+    "plugin.json",
+    "mcp.json",
     ".mcp.json",
     ".codex-plugin/plugin.json",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".agents/plugins/marketplace.json",
     ".cursor-plugin/plugin.json",
+    "claude-directory/.claude-plugin/plugin.json",
     "gemini-extension.json",
     "server.json"
   ];
@@ -94,6 +103,7 @@ export async function validateRelease() {
 
   const versions = [
     parsed["package.json"]?.version,
+    parsed["plugin.json"]?.version,
     parsed[".codex-plugin/plugin.json"]?.version,
     parsed[".claude-plugin/plugin.json"]?.version,
     parsed[".claude-plugin/marketplace.json"]?.plugins?.[0]?.version,
@@ -104,8 +114,21 @@ export async function validateRelease() {
   if (versions.some((version) => version !== VERSION)) errors.push("All package and plugin surface versions must match");
   if (parsed[".mcp.json"]?.mcpServers?.["humanizer-pro"]?.url !== MCP_URL) errors.push("MCP URL mismatch");
   if (parsed[".mcp.json"]?.mcpServers?.["humanizer-pro"]?.bearer_token_env_var) errors.push("The OAuth server must not declare a static bearer token");
-  if (parsed[".agents/plugins/marketplace.json"]?.plugins?.[0]?.source?.path !== "../..") errors.push("Codex marketplace source must resolve to the repository root");
+  if (parsed[".agents/plugins/marketplace.json"]?.plugins?.[0]?.source?.path !== "./") errors.push("Codex marketplace source must resolve to the repository root");
   if (parsed[".claude-plugin/marketplace.json"]?.plugins?.[0]?.source !== "./") errors.push("Claude marketplace source must resolve to the repository root");
+
+  if (parsed["claude-directory/.claude-plugin/plugin.json"]?.icon !== "./.claude-plugin/icon.png") errors.push("Claude directory icon must use the default icon location");
+  if (parsed["plugin.json"]?.$schema !== `${PORTABLE_SCHEMA_BASE}/plugin.schema.json`) errors.push("Portable plugin manifest must target Agent Plugins 1.0.0");
+  if (parsed["mcp.json"]?.$schema !== `${PORTABLE_SCHEMA_BASE}/mcp.schema.json`) errors.push("Portable MCP configuration must target Agent Plugins 1.0.0");
+  if (parsed["mcp.json"]?.mcpServers?.["humanizer-pro"]?.url !== MCP_URL) errors.push("Portable MCP URL mismatch");
+
+  for (const file of relativeFiles) {
+    if (!/^\.github\/workflows\/.+\.ya?ml$/u.test(file)) continue;
+    const workflow = await readFile(path.join(ROOT, file), "utf8");
+    for (const [, action] of workflow.matchAll(/^\s*(?:-\s+)?uses:\s*([^\s#]+)/gmu)) {
+      if (!action.startsWith("./") && !PINNED_ACTION.test(action)) errors.push(`Action must be pinned to a commit SHA in ${file}: ${action}`);
+    }
+  }
 
   const skill = await readFile(path.join(ROOT, "skills/humanize-text/SKILL.md"), "utf8");
   if (frontmatterValue(skill, "name") !== "humanize-text") errors.push("Skill name must match its directory");

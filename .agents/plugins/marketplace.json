@@ -9,7 +9,7 @@
       "version": "1.1.1",
       "source": {
         "source": "local",
-        "path": "../.."
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
