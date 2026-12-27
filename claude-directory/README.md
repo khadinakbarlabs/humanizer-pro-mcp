@@ -27,6 +27,14 @@ Text is sent only when you ask for a rewrite or a scan. Rewrites go to Rephrasy,
 
 Rewrites can change facts or meaning, so review them before use. No rewrite is promised to pass any AI detector. Follow the disclosure rules of your school, employer, client or publisher.
 
+## Troubleshooting
+
+- **Tools are missing or ask you to sign in:** open Claude's connector settings, reconnect Humanizer PRO and sign in again. In Claude Code, run `/mcp` and choose humanizer-pro.
+- **Not enough words:** the reply shows how many words the text needs and how many you have. Use a shorter selection, or check your balance first.
+- **A rewrite times out:** check your word balance before trying again, then use a shorter text.
+- **A scan returns no score:** the plugin says so and leaves the score blank. It does not retry on its own.
+- **Something else:** see https://texthumanizer.pro/mcp-docs or email hello@khadinakbar.com. Do not include private drafts in the email.
+
 ## Links
 
 - Documentation and support: https://texthumanizer.pro/mcp-docs

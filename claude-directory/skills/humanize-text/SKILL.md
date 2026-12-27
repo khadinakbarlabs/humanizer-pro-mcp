@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: Compare two authorized drafts with paired Humanizer PRO scanner results, check changed figures and required phrases, check an account's word budget, or rewrite supplied text with the user's Humanizer PRO account.
+description: Compare two authorized drafts with paired Humanizer PRO scanner results, check changed figures and required phrases, check an account's word budget, or rewrite supplied text with the user's Humanizer PRO account. Use when the user asks to rewrite text they own or may edit, scan a text for AI-likeness, compare an original with a revision, or check their Humanizer PRO word balance.
 ---
 
 # Humanizer PRO

@@ -60,3 +60,13 @@ test("the public package exposes the non-commerce three-tool surface", async () 
   assert.doesNotMatch(text, /get_subscription_plans|view available plans|pricing/u);
   assert.match(submission, /does not display subscription offers or initiate purchases/u);
 });
+
+test("the Claude directory edition documents support and discloses its services", async () => {
+  const read = (file) => readFile(path.join(ROOT, "claude-directory", file), "utf8");
+  const readme = await read("README.md");
+  assert.match(readme, /## Troubleshooting/u);
+  assert.match(readme, /Rephrasy/u);
+  assert.match(readme, /ZeroGPT/u);
+  assert.match(readme, /No rewrite is promised to pass any AI detector/u);
+  assert.match(await read("skills/humanize-text/SKILL.md"), /^description: .*Use when/mu);
+});
