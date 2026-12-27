@@ -61,12 +61,16 @@ test("the public package exposes the non-commerce three-tool surface", async () 
   assert.match(submission, /does not display subscription offers or initiate purchases/u);
 });
 
-test("the Claude directory edition documents support and discloses its services", async () => {
+test("the Claude directory edition documents support and describes the style editor", async () => {
   const read = (file) => readFile(path.join(ROOT, "claude-directory", file), "utf8");
   const readme = await read("README.md");
   assert.match(readme, /## Troubleshooting/u);
   assert.match(readme, /Rephrasy/u);
-  assert.match(readme, /ZeroGPT/u);
-  assert.match(readme, /No rewrite is promised to pass any AI detector/u);
-  assert.match(await read("skills/humanize-text/SKILL.md"), /^description: .*Use when/mu);
+  assert.match(readme, /style edit that removes stock AI phrasing/u);
+  const skill = await read("skills/humanize-text/SKILL.md");
+  assert.match(skill, /^description: .*Use when/mu);
+  // The Claude directory refused detector and coursework claims (December 2026), so the edition must not make them.
+  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md"]) {
+    assert.doesNotMatch(await read(file), /detector|zerogpt|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu, file);
+  }
 });

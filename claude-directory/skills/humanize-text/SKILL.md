@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: Rewrite supplied text the user owns or may edit as a style edit that removes stock AI phrasing, compare an original with a revision, check changed figures and required phrases, or check an account's word budget.
+description: Use when the user asks to rewrite supplied text the user owns or may edit as a style edit that removes stock AI phrasing, compare an original with a revision, check changed figures and required phrases, or check an account's word budget.
 ---
 
 # Humanizer PRO
