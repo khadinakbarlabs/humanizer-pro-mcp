@@ -3,6 +3,8 @@
 [![skills.sh](https://skills.sh/b/khadinakbarlabs/humanizer-pro-mcp)](https://skills.sh/khadinakbarlabs/humanizer-pro-mcp/humanize-text)
 [![validate](https://github.com/khadinakbarlabs/humanizer-pro-mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/khadinakbarlabs/humanizer-pro-mcp/actions/workflows/validate.yml)
 [![license](https://img.shields.io/badge/license-MIT-6d5ef5)](LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-khadinakbarlabs-humanizer-pro-mcp-b0576c49/badge.svg)](https://www.tensorblock.co/mcp/servers/github-khadinakbarlabs-humanizer-pro-mcp-b0576c49)
+
 
 Humanizer PRO connects AI clients to the hosted Humanizer PRO text-editing service. It can rewrite text you own or are allowed to edit in Everyday, Formal, or SEO mode, analyze writing naturalness, and check your word balance.
 
