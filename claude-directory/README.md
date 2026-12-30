@@ -4,7 +4,8 @@ Connects Claude to your Humanizer PRO account through the hosted server at `http
 
 ## What it does
 
-- **Rewrite** text you own or may edit. This is a style edit that removes stock AI phrasing and makes the wording more natural, in general, formal, or SEO mode. Each completed pass uses your account's words.
+- **Rewrite** text you own or may edit. This is a style edit that removes stock AI phrasing and makes the wording more natural, in Everyday, Formal, or SEO mode. Each completed pass uses your account's words.
+- **AI score (optional)** with `scan_ai_detection`: estimates how AI-like a text reads when you ask for an AI score. It does not change your text and makes no guarantee about who wrote a text or what score another tool will give.
 - **Compare two drafts** and flag changed numbers, missing phrases and changes in meaning.
 - **Check your word balance** against a list of drafts. Only word counts are sent.
 
@@ -13,6 +14,7 @@ Connects Claude to your Humanizer PRO account through the hosted server at `http
 - "Compare both drafts and flag any changed numbers or missing phrases."
 - "Check my live balance for three drafts of 800, 500 and 300 words in order."
 - "Rewrite my product description in SEO mode: ..."
+- "Give me an AI score for this paragraph: ..."
 
 ## Sign in and cost
 
@@ -20,7 +22,7 @@ You need a Humanizer PRO account. Sign in through Claude's connector controls (O
 
 ## Data
 
-Text is sent only when you ask for a rewrite. Rewrites go to Rephrasy, and the source and result are saved in your Humanizer PRO history. See [PRIVACY.md](PRIVACY.md).
+Text is sent only when you ask for a rewrite or an AI score. Rewrites go to Rephrasy, and the source and result are saved in your Humanizer PRO history. AI-score checks go to ZeroGPT only when you ask for an AI score, and that text is not saved in your Humanizer PRO history. See [PRIVACY.md](PRIVACY.md).
 
 ## Limits
 

@@ -1,6 +1,6 @@
 # Humanizer PRO modes
 
-## Stealth
+## Everyday (`everyday`)
 
 Use for general-purpose text such as emails, posts, scripts, and everyday business writing. It varies sentence structure and tone while preserving meaning.
 
@@ -10,13 +10,13 @@ Optional styles:
 - `journalistic`: Direct, clear, information-led prose.
 - `professional`: Polished workplace and client-facing prose.
 
-If the user delegates the choice without naming a mode, use Stealth. Do not infer a style unless the request clearly implies one.
+If the user delegates the choice without naming a mode, use Everyday. Do not infer a style unless the request clearly implies one.
 
-## Academic
+## Formal (`formal`)
 
 Use for formal drafts, research notes, and scholarly-style writing the user is allowed to revise. Preserve citations, qualifications, technical terms, and factual scope. Do not imply that the output satisfies an institution's authorship or disclosure rules.
 
-## SEO
+## SEO (`seo`)
 
 Use for marketing pages, product copy, and blog drafts where keywords and search intent should remain intact. Preserve supplied keywords, headings, links, and claims. Do not add unsupported claims or keyword stuffing.
 
@@ -24,7 +24,7 @@ Use for marketing pages, product copy, and blog drafts where keywords and search
 
 | Request | Mode |
 | --- | --- |
-| “Make this customer email sound natural; choose for me.” | Stealth |
-| “Rewrite these research notes formally.” | Ask Stealth or Academic unless the user already delegated the choice. |
+| “Make this customer email sound natural; choose for me.” | Everyday |
+| “Rewrite these research notes formally.” | Ask Everyday or Formal unless the user already delegated the choice. |
 | “Humanize this landing page but keep the target keywords.” | SEO |
-| “Use a newsroom voice.” | Stealth with Journalistic style |
+| “Use a newsroom voice.” | Everyday with Journalistic style |

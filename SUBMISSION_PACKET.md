@@ -20,7 +20,7 @@ Rewrite text for clearer, more natural reading.
 
 ## Long description
 
-Humanizer PRO connects supported AI clients to a hosted text-editing service. Rewrite text you own or may edit in Stealth, Academic, or SEO mode, analyze writing naturalness, and check your word balance. Each user authenticates with their own existing Humanizer PRO account through OAuth.
+Humanizer PRO connects supported AI clients to a hosted text-editing service. Rewrite text you own or may edit in Everyday, Formal, or SEO mode, analyze writing naturalness, and check your word balance. Each user authenticates with their own existing Humanizer PRO account through OAuth.
 
 ## Tools and consequences
 
@@ -33,8 +33,8 @@ Humanizer PRO connects supported AI clients to a hosted text-editing service. Re
 ## Positive invocation cases
 
 1. “Humanize this product description in SEO mode: …” — call `humanize_text` once with the complete text and `seo` mode.
-2. “Make this email sound more natural. Pick the mode for me: …” — default to Stealth and call once.
-3. “Rewrite this authorized research note in Academic mode: …” — call once with `academic` mode.
+2. “Make this email sound more natural. Pick the mode for me: …” — default to Everyday and call `humanize_text` once with `everyday` mode.
+3. “Rewrite this authorized research note in Formal mode: …” — call `humanize_text` once with `formal` mode.
 4. “How natural does this paragraph read? …” — call `scan_ai_detection` without rewriting.
 5. “How many Humanizer PRO words do I have left?” — call `check_word_balance` and report the returned breakdown.
 

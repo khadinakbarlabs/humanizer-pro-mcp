@@ -19,7 +19,7 @@
   "tools": [
     {
       "name": "humanize_text",
-      "description": "Rewrite authorized text in Stealth, Academic, or SEO mode."
+      "description": "Rewrite authorized text in Everyday, Formal, or SEO mode."
     },
     {
       "name": "scan_ai_detection",

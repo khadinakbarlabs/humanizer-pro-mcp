@@ -67,10 +67,12 @@ test("the Claude directory edition documents support and describes the style edi
   assert.match(readme, /## Troubleshooting/u);
   assert.match(readme, /Rephrasy/u);
   assert.match(readme, /style edit that removes stock AI phrasing/u);
+  for (const term of [/Everyday/u, /Formal/u, /SEO/u, /ZeroGPT/u]) assert.match(readme, term);
   const skill = await read("skills/humanize-text/SKILL.md");
   assert.match(skill, /^description: .*Use when/mu);
   // The Claude directory refused detector and coursework claims (December 2026), so the edition must not make them.
+  // ZeroGPT stays allowed: it is the disclosed subprocessor for the optional AI-score tool.
   for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md"]) {
-    assert.doesNotMatch(await read(file), /detector|zerogpt|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu, file);
+    assert.doesNotMatch(await read(file), /detector|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu, file);
   }
 });
