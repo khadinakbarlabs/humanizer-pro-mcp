@@ -8,6 +8,7 @@ This repository contains instructions, manifests, assets, tests, and remote-conn
 
 The package connects to `https://texthumanizer.pro/mcp`. A user-provided text is sent to the hosted service only after an explicit `humanize_text` or `scan_ai_detection` request.
 
+- Rewriting is powered by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API. Text requested for rewriting is sent to Humanizer PRO and processed by Rephrasy.
 - Authentication uses the user's Humanizer PRO account through OAuth.
 - Rewrites use the authenticated account's word balance.
 - Rewrite requests may save original and rewritten text to the user's Humanizer PRO account history.

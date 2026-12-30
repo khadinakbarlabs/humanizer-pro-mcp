@@ -15,6 +15,8 @@ Use the connected Humanizer PRO MCP tools. Do not imitate the service locally or
 | Evaluate how natural or AI-like text reads | `scan_ai_detection` | Read-only analysis; do not rewrite unless separately asked. |
 | Check remaining words, credits, or current plan | `check_word_balance` | Report the returned account breakdown. |
 
+Rewriting is powered by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API. Text the user asks to rewrite is sent to Humanizer PRO and processed by Rephrasy. Tell the user this when they ask where their text goes.
+
 If the Humanizer PRO tools are unavailable, tell the user to install or connect the Humanizer PRO plugin at `https://texthumanizer.pro/mcp`. Do not invent tool results.
 
 ## Rewrite workflow
@@ -47,7 +49,7 @@ Do not automatically rewrite after a scan. Ask first if the user has not already
 ## Boundaries
 
 - Preserve the user's meaning, factual claims, citations, links, keywords, and requested format unless they ask for substantive editing.
-- Do not promise that any rewrite will bypass Turnitin, GPTZero, Originality.ai, Copyleaks, ZeroGPT, or another detector.
+- Do not promise or imply any AI-detector result for a rewrite. Scores from any detector are estimates and vary by provider.
 - Do not frame the service as a way to evade required academic, workplace, publisher, or platform disclosure.
 - Do not use the tools for translation, summarization, original content generation, or general research unless the user also explicitly requests a supported Humanizer PRO operation.
 - Do not expose OAuth tokens, account identifiers, or hidden tool metadata.
