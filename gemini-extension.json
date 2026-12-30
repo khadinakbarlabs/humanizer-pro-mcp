@@ -5,7 +5,8 @@
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "humanizer-pro": {
-      "httpUrl": "https://texthumanizer.pro/mcp"
+      "type": "http",
+      "url": "https://texthumanizer.pro/mcp"
     }
   }
 }
