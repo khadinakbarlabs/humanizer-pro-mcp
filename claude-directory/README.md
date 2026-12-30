@@ -1,5 +1,7 @@
 # Humanizer PRO for Claude
 
+Humanizer PRO is a style editor for Claude. Rewrites are written by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API.
+
 Connects Claude to your Humanizer PRO account through the hosted server at `https://texthumanizer.pro/mcp`. This folder holds instructions and connection details only. It contains no scripts.
 
 ## What it does

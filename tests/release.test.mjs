@@ -66,6 +66,9 @@ test("the Claude directory edition documents support and describes the style edi
   const readme = await read("README.md");
   assert.match(readme, /## Troubleshooting/u);
   assert.match(readme, /style edit that removes stock AI phrasing/u);
+  assert.match(readme, /Rephrasy/u);
+  assert.match(readme, /rephrasy\.ai/u);
+  assert.match(await read("PRIVACY.md"), /processed by Rephrasy/u);
   assert.match(readme, /https:\/\/texthumanizer\.pro\/mcp/u);
   for (const term of [/Everyday/u, /Formal/u, /SEO/u]) assert.match(readme, term);
   const skill = await read("skills/humanize-text/SKILL.md");
@@ -74,14 +77,28 @@ test("the Claude directory edition documents support and describes the style edi
   assert.match(privacy, /https:\/\/texthumanizer\.pro\/privacy/u);
   // The Claude directory refused detector, AI-score and coursework claims (December 2026), so the edition must not make them.
   const banned = /detector|zerogpt|gptzero|turnitin|originality|copyleaks|winston|sapling|scan_ai_detection|ai[ -]score|ai[ -]detection|ai-like|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu;
-  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", ".claude-plugin/plugin.json"]) {
+  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", ".claude-plugin/plugin.json", ".mcp.json"]) {
     assert.doesNotMatch(await read(file), banned, file);
   }
 });
 
-test("the Claude directory manifest is version 1.2.6 on the hosted MCP URL", async () => {
+test("the Claude directory MCP config matches the manifest server address", async () => {
+  const config = JSON.parse(await readFile(path.join(ROOT, "claude-directory/.mcp.json"), "utf8"));
   const manifest = JSON.parse(await readFile(path.join(ROOT, "claude-directory/.claude-plugin/plugin.json"), "utf8"));
-  assert.equal(manifest.version, "1.2.6");
+  assert.deepEqual(config, {
+    mcpServers: {
+      "humanizer-pro": {
+        type: "http",
+        url: "https://texthumanizer.pro/mcp"
+      }
+    }
+  });
+  assert.deepEqual(config.mcpServers, manifest.mcpServers);
+});
+
+test("the Claude directory manifest is version 1.2.7 on the hosted MCP URL", async () => {
+  const manifest = JSON.parse(await readFile(path.join(ROOT, "claude-directory/.claude-plugin/plugin.json"), "utf8"));
+  assert.equal(manifest.version, "1.2.7");
   assert.deepEqual(manifest.mcpServers, {
     "humanizer-pro": {
       type: "http",
