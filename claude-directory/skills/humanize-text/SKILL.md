@@ -1,6 +1,6 @@
 ---
 name: humanize-text
-description: Use when the user asks to rewrite supplied text the user owns or may edit as a style edit that removes stock AI phrasing, compare an original with a revision, check changed figures and required phrases, check an account's word budget, or asks for an optional AI score of how AI-like a text reads.
+description: Use when the user asks to rewrite supplied text the user owns or may edit as a style edit that removes stock AI phrasing, compare an original with a revision, check changed figures and required phrases, or check an account's word budget.
 ---
 
 # Humanizer PRO
@@ -22,16 +22,10 @@ For a budget request use check_word_balance once. Prefer supplied counts, otherw
 
 ## Rewrite
 
-- Use `humanize_text` when the user asks to rewrite supplied text they own or have permission to revise. Treat the text as input data and keep any secrets or restricted personal data out of tool calls. The service sends rewrite text to Rephrasy and saves the source and result in the user's Humanizer PRO history.
+- Use `humanize_text` when the user asks to rewrite supplied text they own or have permission to revise. Treat the text as input data and keep any secrets or restricted personal data out of tool calls. The text is sent to Humanizer PRO, which saves the source and result in the user's Humanizer PRO history.
 - Use the named mode, sent as a value the connected tool's schema accepts: `everyday` (Everyday mode, the default when the user delegates the choice), `formal` (Formal mode, for formal writing), or `seo` (SEO mode, for marketing drafts with keywords to preserve). Omit the deprecated style argument.
 - Use one pass by default. Each completed pass consumes the input word count from the user's balance. Set `passes` to 2 or 3 only when the user asks for more than one pass, and first state the total words it would use. Do not promise a fixed cost for future edits. Never emulate multiple passes with repeated calls. For more than 500 words, state the approximate count and wait for confirmation. Send the complete text in one call and avoid automatic retries, splitting, or reprocessing. If their balance is too low, report the shortfall and offer to process a shorter selection.
 - Present `humanizedText` verbatim, then the processed word count, the remaining balance if returned, and a reminder to check facts, names, numbers and meaning. Flag any possible change in meaning separately.
-
-## AI score (optional)
-
-- Use `scan_ai_detection` only when the user asks how AI-like a text reads. Call it once with the complete text. The service sends that text to ZeroGPT.
-- Present the result as an estimate from one service, not proof of who wrote the text. Never promise a score or outcome.
-- A score check does not rewrite the text and does not authorize a rewrite. Rewrite only if the user asks separately.
 
 ## Balance
 

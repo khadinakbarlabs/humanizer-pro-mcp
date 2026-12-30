@@ -1,7 +1,7 @@
 {
   "name": "humanizer-pro",
   "displayName": "Humanizer PRO",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Rewrite text you own or may edit with your Humanizer PRO account as a style edit, compare drafts, check changed figures and required phrases, and plan rewrites against your live word balance.",
   "icon": "./.claude-plugin/icon.png",
   "author": {

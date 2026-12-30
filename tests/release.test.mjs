@@ -65,14 +65,27 @@ test("the Claude directory edition documents support and describes the style edi
   const read = (file) => readFile(path.join(ROOT, "claude-directory", file), "utf8");
   const readme = await read("README.md");
   assert.match(readme, /## Troubleshooting/u);
-  assert.match(readme, /Rephrasy/u);
   assert.match(readme, /style edit that removes stock AI phrasing/u);
-  for (const term of [/Everyday/u, /Formal/u, /SEO/u, /ZeroGPT/u]) assert.match(readme, term);
+  assert.match(readme, /https:\/\/texthumanizer\.pro\/mcp/u);
+  for (const term of [/Everyday/u, /Formal/u, /SEO/u]) assert.match(readme, term);
   const skill = await read("skills/humanize-text/SKILL.md");
   assert.match(skill, /^description: .*Use when/mu);
-  // The Claude directory refused detector and coursework claims (December 2026), so the edition must not make them.
-  // ZeroGPT stays allowed: it is the disclosed subprocessor for the optional AI-score tool.
-  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md"]) {
-    assert.doesNotMatch(await read(file), /detector|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu, file);
+  const privacy = await read("PRIVACY.md");
+  assert.match(privacy, /https:\/\/texthumanizer\.pro\/privacy/u);
+  // The Claude directory refused detector, AI-score and coursework claims (December 2026), so the edition must not make them.
+  const banned = /detector|zerogpt|gptzero|turnitin|originality|copyleaks|winston|sapling|scan_ai_detection|ai[ -]score|ai[ -]detection|ai-like|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu;
+  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", ".claude-plugin/plugin.json"]) {
+    assert.doesNotMatch(await read(file), banned, file);
   }
+});
+
+test("the Claude directory manifest is version 1.2.6 on the hosted MCP URL", async () => {
+  const manifest = JSON.parse(await readFile(path.join(ROOT, "claude-directory/.claude-plugin/plugin.json"), "utf8"));
+  assert.equal(manifest.version, "1.2.6");
+  assert.deepEqual(manifest.mcpServers, {
+    "humanizer-pro": {
+      type: "http",
+      url: "https://texthumanizer.pro/mcp"
+    }
+  });
 });
