@@ -96,6 +96,47 @@ Connect the hosted MCP endpoint when your Gemini setup does not import it automa
 https://texthumanizer.pro/mcp
 ```
 
+### Hermes Agent
+
+The repository is a portable Agent Plugins package (`plugin.json`, `skills/`, `mcp.json`), which Hermes can load:
+
+```bash
+hermes plugins install khadinakbarlabs/humanizer-pro-mcp --no-enable
+hermes plugins enable humanizer-pro
+```
+
+Or add only the MCP server, then sign in:
+
+```bash
+hermes mcp add humanizer-pro --url https://texthumanizer.pro/mcp --auth oauth
+hermes mcp login humanizer-pro
+```
+
+The skill can also be installed from GitHub: `hermes skills install khadinakbarlabs/humanizer-pro-mcp/skills/humanize-text`.
+
+### OpenClaw
+
+Clone the repository and install it as a plugin bundle, then connect the hosted server and sign in:
+
+```bash
+git clone https://github.com/khadinakbarlabs/humanizer-pro-mcp.git
+openclaw plugins install ./humanizer-pro-mcp
+openclaw mcp set humanizer-pro '{"url":"https://texthumanizer.pro/mcp","transport":"streamable-http","auth":"oauth"}'
+openclaw mcp login humanizer-pro
+```
+
+The `humanize-text` skill is also published on ClawHub as `khadinakbarlabs/texthumanizer-pro`.
+
+### goose
+
+Add a remote extension with the URL `https://texthumanizer.pro/mcp`, or run the bundled recipe:
+
+```bash
+goose run --recipe goose/humanizer-pro-recipe.yaml
+```
+
+goose opens the Humanizer PRO OAuth sign-in when the extension connects.
+
 ### ChatGPT or another MCP client
 
 Add a custom/developer connector using:
