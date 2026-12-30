@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -79,6 +79,54 @@ test("the Claude directory edition documents support and describes the style edi
   const banned = /detector|zerogpt|gptzero|turnitin|originality|copyleaks|winston|sapling|scan_ai_detection|ai[ -]score|ai[ -]detection|ai-like|bypass|undetectable|stealth|academic|school|student|coursework|essay/iu;
   for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", ".claude-plugin/plugin.json", ".mcp.json"]) {
     assert.doesNotMatch(await read(file), banned, file);
+  }
+});
+
+test("the Cursor manifest follows the official schema and discloses Rephrasy", async () => {
+  const manifest = JSON.parse(await readFile(path.join(ROOT, ".cursor-plugin/plugin.json"), "utf8"));
+  // Top-level and author keys allowed by https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json
+  const allowed = new Set([
+    "name", "displayName", "description", "version", "minClientVersions", "author", "publisher",
+    "homepage", "repository", "license", "logo", "keywords", "category", "tags", "commands",
+    "agents", "skills", "rules", "hooks", "variables", "mcpServers"
+  ]);
+  for (const key of Object.keys(manifest)) assert.ok(allowed.has(key), `unexpected key: ${key}`);
+  assert.equal(manifest.name, "humanizer-pro");
+  assert.match(manifest.name, /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/u);
+  assert.equal(manifest.displayName, "Humanizer PRO");
+  assert.equal(manifest.license, "MIT");
+  assert.deepEqual(Object.keys(manifest.author).sort(), ["email", "name"]);
+  assert.equal(manifest.homepage, "https://texthumanizer.pro/gpt");
+  assert.equal(manifest.category, "Productivity");
+  for (const tag of ["cursor", "writing", "rewriting", "mcp"]) {
+    assert.ok(manifest.keywords.includes(tag), `keyword ${tag}`);
+    assert.ok(manifest.tags.includes(tag), `tag ${tag}`);
+  }
+
+  const logo = await stat(path.join(ROOT, manifest.logo));
+  assert.ok(logo.isFile() && manifest.logo.endsWith(".png"));
+  assert.ok((await stat(path.join(ROOT, manifest.skills))).isDirectory());
+  assert.ok((await stat(path.join(ROOT, manifest.skills, "humanize-text/SKILL.md"))).isFile());
+
+  assert.deepEqual(manifest.mcpServers, { "humanizer-pro": { url: "https://texthumanizer.pro/mcp" } });
+  assert.doesNotMatch(JSON.stringify(manifest), /token|api[_-]?key|secret|bearer/iu);
+  assert.match(manifest.description, /Rephrasy/u);
+
+  const disclosure = /Rephrasy's AI rewriting model \(.*rephrasy\.ai.*\), called through Humanizer PRO's API/u;
+  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", "skills/humanize-text/references/privacy-and-responsible-use.md"]) {
+    const text = await readFile(path.join(ROOT, file), "utf8");
+    assert.match(text, disclosure, file);
+    assert.match(text, /processed by Rephrasy/u, file);
+  }
+
+  // Claude's plugin validator takes a URL near PRIVACY.md as the privacy policy, so the README must link ours, not Rephrasy's.
+  const rootReadme = await readFile(path.join(ROOT, "README.md"), "utf8");
+  assert.doesNotMatch(rootReadme, /https?:\/\/(www\.)?rephrasy\.ai/u);
+  assert.match(rootReadme, /\[Humanizer PRO privacy policy\]\(https:\/\/texthumanizer\.pro\/privacy\)/u);
+
+  const banned = /bypass|undetectable/iu;
+  for (const file of ["README.md", "PRIVACY.md", "skills/humanize-text/SKILL.md", "skills/humanize-text/references/privacy-and-responsible-use.md", ".cursor-plugin/plugin.json"]) {
+    assert.doesNotMatch(await readFile(path.join(ROOT, file), "utf8"), banned, file);
   }
 });
 

@@ -4,6 +4,7 @@
 
 - The public package contains instructions and connection metadata; it does not contain the proprietary rewriting engine or service credentials.
 - An explicit rewrite or scan sends the supplied text to the hosted Humanizer PRO service at `https://texthumanizer.pro/mcp`.
+- Rewriting is powered by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API. Text requested for rewriting is sent to Humanizer PRO and processed by Rephrasy.
 - Authentication uses the user's Humanizer PRO account through OAuth.
 - Rewrite requests may save original and rewritten text to the authenticated user's account history.
 - The hosted service may use subprocessors to perform rewriting or naturalness analysis. Refer users to `https://texthumanizer.pro/privacy` for the current policy and `hello@khadinakbar.com` for data requests.

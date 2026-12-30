@@ -6,6 +6,8 @@
 
 Humanizer PRO connects AI clients to the hosted Humanizer PRO text-editing service. It can rewrite text you own or are allowed to edit in Everyday, Formal, or SEO mode, analyze writing naturalness, and check your word balance.
 
+Rewriting is powered by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API. Text you ask to rewrite is sent to Humanizer PRO and processed by Rephrasy. Read the [Humanizer PRO privacy policy](https://texthumanizer.pro/privacy) and [PRIVACY.md](PRIVACY.md).
+
 This repository is the official open-source distribution package. It contains the portable `humanize-text` Agent Skill, native Claude Code and Codex plugin manifests, marketplace metadata, and the remote MCP connection. The proprietary rewriting engine, billing logic, and service credentials remain hosted at [texthumanizer.pro](https://texthumanizer.pro).
 
 ## Install
@@ -30,6 +32,31 @@ codex plugin add humanizer-pro@humanizer-pro
 ```
 
 Codex loads the same skill and remote MCP connection. Public Codex marketplace availability is separate from this GitHub-hosted marketplace and depends on OpenAI review.
+
+### Cursor
+
+This repository is a Cursor plugin (`.cursor-plugin/plugin.json`). To install it locally, clone the repository into a new folder inside Cursor's local plugin folder:
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+git clone https://github.com/khadinakbarlabs/humanizer-pro-mcp.git ~/.cursor/plugins/local/humanizer-pro
+```
+
+Reload Cursor, open **Customize**, and sign in with your Humanizer PRO account through OAuth when Cursor asks. The plugin loads the `humanize-text` skill and the hosted MCP server at `https://texthumanizer.pro/mcp`.
+
+To add only the MCP server, put this in `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project). If the file already has an `mcpServers` object, add the `humanizer-pro` entry to it instead of replacing your other servers:
+
+```json
+{
+  "mcpServers": {
+    "humanizer-pro": {
+      "url": "https://texthumanizer.pro/mcp"
+    }
+  }
+}
+```
+
+No API key is needed; Cursor opens the Humanizer PRO OAuth sign-in on first use.
 
 ### skills.sh and compatible agents
 

@@ -1,20 +1,35 @@
 {
   "name": "humanizer-pro",
   "displayName": "Humanizer PRO",
-  "description": "Rewrite text and analyze writing naturalness with Humanizer PRO.",
+  "description": "Rewrite text you own in Everyday, Formal, or SEO style with Humanizer PRO. Rewrites are written by Rephrasy's AI rewriting model (rephrasy.ai), called through Humanizer PRO's API.",
   "version": "1.1.1",
   "author": {
-    "name": "Khadin Akbar Labs",
-    "url": "https://texthumanizer.pro"
+    "name": "Khadin Akbar Ventures LLC",
+    "email": "hello@khadinakbar.com"
   },
-  "homepage": "https://texthumanizer.pro/mcp-docs",
+  "publisher": "Khadin Akbar Ventures LLC",
+  "homepage": "https://texthumanizer.pro/gpt",
   "repository": "https://github.com/khadinakbarlabs/humanizer-pro-mcp",
   "license": "MIT",
+  "logo": "assets/logo.png",
+  "category": "Productivity",
   "keywords": [
     "humanizer",
+    "cursor",
     "writing",
     "rewriting",
     "mcp"
   ],
-  "skills": "./skills/"
+  "tags": [
+    "cursor",
+    "writing",
+    "rewriting",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "humanizer-pro": {
+      "url": "https://texthumanizer.pro/mcp"
+    }
+  }
 }
